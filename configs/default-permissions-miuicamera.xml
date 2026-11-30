@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    MiuiCamera is imported as a platform-signed priv-app, so the auto-grant for
+    platform-signed priv-apps (DefaultPermissionGrantPolicy.grantPermissionsToSysComponentsAndPrivApps)
+    would cover its runtime permissions - but that path also requires the package to be
+    persistent (isSysComponentOrPersistentPlatformSignedPrivApp), and the stock manifest has
+    no android:persistent. Result: every dangerous permission is asked at first launch.
+
+    Auto-grant the dangerous permissions the manifest requests so the camera opens straight
+    to the viewfinder. fixed="false" keeps them revocable in Settings. Only dangerous
+    permissions are honoured here: the policy skips the rest ("which isn't dangerous"), so
+    MANAGE_EXTERNAL_STORAGE / SYSTEM_ALERT_WINDOW / WRITE_SETTINGS (appops) and the
+    signature|privileged set (privapp-permissions-miuicamera.xml) are not this file's job.
+
+    Landed at /system/etc/default-permissions/, one of the directories the policy scans.
+-->
+<exceptions>
+    <exception package="com.android.camera">
+        <permission name="android.permission.CAMERA" fixed="false"/>
+        <permission name="android.permission.RECORD_AUDIO" fixed="false"/>
+        <permission name="android.permission.ACCESS_FINE_LOCATION" fixed="false"/>
+        <permission name="android.permission.ACCESS_COARSE_LOCATION" fixed="false"/>
+        <permission name="android.permission.READ_MEDIA_IMAGES" fixed="false"/>
+        <permission name="android.permission.READ_MEDIA_VIDEO" fixed="false"/>
+        <permission name="android.permission.READ_MEDIA_AUDIO" fixed="false"/>
+        <permission name="android.permission.BLUETOOTH_CONNECT" fixed="false"/>
+        <permission name="android.permission.BLUETOOTH_SCAN" fixed="false"/>
+        <permission name="android.permission.BLUETOOTH_ADVERTISE" fixed="false"/>
+        <permission name="android.permission.READ_PHONE_STATE" fixed="false"/>
+    </exception>
+</exceptions>
